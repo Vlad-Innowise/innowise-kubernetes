@@ -48,3 +48,7 @@ build/
 
 #ENV
 .env*
+
+#other specific files
+k8s_scripts
+app-secrets.yml
