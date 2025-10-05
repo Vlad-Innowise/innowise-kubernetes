@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  APPLICATION_PROFILE: "docker"
+# deploy & statefulset db envs
+  DB_USER: "postgres"
+  AUTH_SERVICE_DB_NAME: "auth-service-db"
+  USER_SERVICE_DB_NAME: "user-service-db"
+  ORDER_SERVICE_DB_NAME: "order-service-db"
+  PAYMENT_SERVICE_DB_NAME: "payment-service-db"
+# mvn packages
+  GITHUB_INNOWISE_USERNAME: "vlad-innowise"
+#kafka env
+  KAFKA_CLUSTER_ID: "e0bgEd_JRrK34OOWmpdc6Q"
