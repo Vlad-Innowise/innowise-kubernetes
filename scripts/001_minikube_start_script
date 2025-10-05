@@ -1,0 +1,8 @@
+minikube start `
+  --driver=docker `
+  --cpus=4 `
+  --memory=5800MB `
+  --disk-size=50g `
+  --addons=ingress,dashboard,metrics-server `
+  --ports=80:32080,443:32443 `
+  --kubernetes-version="v1.32.3"
