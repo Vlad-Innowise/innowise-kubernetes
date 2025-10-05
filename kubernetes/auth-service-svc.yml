@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-service
+spec:
+  type: ClusterIP
+  selector:
+    app: auth-service
+  ports:
+    - name: application
+      port: 8080
+      targetPort: 8080
+    - name: debug
+      port: 5005
+      targetPort: 5005

@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-gateway
+  template:
+    metadata:
+      labels:
+        app: api-gateway
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: api-gateway
+          image: "ghcr.io/vlad-innowise/api-gateway/api-gateway:latest"
+          ports:
+            - containerPort: 8080   # application
+            - containerPort: 5000   # debug
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: APPLICATION_PROFILE
+
+            - name: GITHUB_INNOWISE_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: GITHUB_INNOWISE_USERNAME
+
+            - name: GITHUB_INNOWISE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: GITHUB_INNOWISE_TOKEN
+
+            - name: AUTH_SERVICE_URL
+              value: "http://auth-service:8080"
+
+            - name: USER_SERVICE_URL
+              value: "http://user-service:8080"
+
+            - name: ORDER_SERVICE_URL
+              value: "http://order-service:8080"
+
+            - name: PAYMENT_SERVICE_URL
+              value: "http://payment-service:8080"
+
+            - name: JAVA_TOOL_OPTIONS
+              value: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5000"
+
+          livenessProbe:
+            httpGet:
+              path: "/actuator/health/liveness"
+              port: 8080
+            initialDelaySeconds: 90
+            periodSeconds: 15
+            timeoutSeconds: 3
+            failureThreshold: 5
+
+          readinessProbe:
+            httpGet:
+              path: "/actuator/health/readiness"
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 5
